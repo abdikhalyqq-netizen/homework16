@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poolside</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        background-color: black;
+        color: white;
+        font-family: sans-serif;
+      }
+
+      .left {
+        flex-shrink: 0;
+        width: 20%;
+        height: 100vh;
+        padding: 20px;
+        border-right: 1px solid white;
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .buttongoi {
+        cursor: pointer;
+      }
+
+      .buttongoi:hover {
+        color: mediumspringgreen;
+      }
+
+      .poolside-side {
+        width: 80%;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      .poolside {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .models {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .box {
+        height: 500px;
+        border: 1px solid white;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @media screen and (max-width: 950px) {
+        .left {
+          display: none;
+        }
+        .poolside-side {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="left">
+      <p id="btn-poolside" class="buttongoi">POOLSIDE</p>
+      <p id="btn-models" class="buttongoi">MODELS</p>
+      <p id="btn-product" class="buttongoi">PRODUCTS</p>
+      <p id="btn-enterprice" class="buttongoi">ENTERPRICE</p>
+      <p id="btn-government" class="buttongoi">GOVERNMENT</p>
+      <p id="btn-careers" class="buttongoi">CAREERS</p>
+      <p id="btn-blog" class="buttongoi">BLOG</p>
+    </div>
+
+    <div class="poolside-side">
+      <div id="poolside" class="poolside">
+        <img src="image1.png" width="1300px" />
+        <img src="image2.png" width="1300px" />
+      </div>
+
+      <div id="models" class="models hidden">
+        <img src="image3.png" width="1300px" />
+        <img src="image4.png" width="1300px" />
+      </div>
+    </div>
+
+    <script>
+      const btnPool = document.getElementById("btn-poolside");
+      const btnModel = document.getElementById("btn-models");
+
+      const poolside = document.getElementById("poolside");
+      const models = document.getElementById("models");
+
+      btnPool.onclick = () => {
+        poolside.classList.remove("hidden");
+        models.classList.add("hidden");
+      };
+
+      btnModel.onclick = () => {
+        poolside.classList.add("hidden");
+        models.classList.remove("hidden");
+      };
+    </script>
+  </body>
+</html>
